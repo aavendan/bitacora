@@ -1,0 +1,218 @@
+ion-tabs:has(.maintenance-page) > ion-tab-bar {
+  display: none;
+}
+
+.maintenance-page {
+  color-scheme: light;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.maintenance-header ion-toolbar {
+  --background: #a00e3d;
+  --color: #fff;
+  --min-height: 56px;
+  box-shadow: 0 3px 7px rgb(0 0 0 / 25%);
+}
+
+.maintenance-header ion-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.maintenance-menu {
+  --color: #fff;
+  --padding-start: 4px;
+  --padding-end: 4px;
+  margin-inline: 8px 12px;
+  font-size: 22px;
+}
+
+.maintenance-content {
+  --background: #f7f7f7;
+  --color: #292929;
+}
+
+.maintenance-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 54px;
+  background: #fff;
+  border-bottom: 1px solid #dedede;
+}
+
+.maintenance-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.maintenance-tab.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #4856b1;
+  content: '';
+}
+
+.maintenance-dashboard {
+  display: grid;
+  gap: 20px;
+  padding: 20px 20px 28px;
+}
+
+.dashboard-message {
+  margin: 0;
+  color: #292929;
+}
+
+.dashboard-message ion-button {
+  --background: #a00e3d;
+}
+
+.card,
+.table-card {
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 22%);
+}
+
+.last-visit {
+  padding: 18px 18px 22px;
+  border-radius: 6px;
+}
+
+.card-eyebrow {
+  margin: 0 0 8px;
+  color: #777;
+  font-size: 15px;
+}
+
+.last-visit h1 {
+  margin: 0 0 10px;
+  color: #252525;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.visit-details {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 30px;
+  font-size: 18px;
+}
+
+.visit-details div {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+}
+
+.visit-details dt,
+.visit-details dd {
+  margin: 0;
+}
+
+.table-card {
+  border-radius: 0;
+}
+
+.maintenance-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #292929;
+  font-size: 15px;
+}
+
+.maintenance-table th {
+  height: 60px;
+  color: #777;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.maintenance-table td {
+  height: 52px;
+  border-top: 1px solid #dedede;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.maintenance-table th:not(:first-child),
+.maintenance-table td:not(:first-child) {
+  padding-right: 5px;
+}
+
+.maintenance-table th:first-child,
+.maintenance-table td:first-child {
+  padding-left: 26px;
+  padding-right: 8px;
+}
+
+.maintenance-name-column {
+  width: 34%;
+}
+
+.maintenance-km-column {
+  width: 23%;
+}
+
+.maintenance-difference-column {
+  width: 43%;
+}
+
+.expense-name-column {
+  width: 34%;
+}
+
+.expense-date-column {
+  width: 27%;
+}
+
+.expense-dollars-column {
+  width: 19%;
+}
+
+.expense-days-column {
+  width: 20%;
+}
+
+.expense-table th {
+  height: 60px;
+}
+
+@media (max-width: 360px) {
+  .maintenance-dashboard {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .maintenance-table {
+    font-size: 13px;
+  }
+
+  .maintenance-table th {
+    font-size: 11px;
+  }
+
+  .maintenance-table th:first-child,
+  .maintenance-table td:first-child {
+    padding-left: 16px;
+  }
+
+  .visit-details {
+    padding-left: 16px;
+    font-size: 16px;
+  }
+}
