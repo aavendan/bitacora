@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import Tab1 from './Tab1';
@@ -17,7 +18,7 @@ it('renders data from Firebase in the dashboard', async () => {
       }),
     }),
   );
-  render(<Tab1 />);
+  render(<Tab1 />, { wrapper: MemoryRouter });
   expect(await screen.findByText('Nov 22, 2026')).toBeInTheDocument();
   expect(screen.getByText('364096 km')).toBeInTheDocument();
   expect(screen.getByText('Cambio de aceite')).toBeInTheDocument();
@@ -30,7 +31,7 @@ it('shows request errors and retries', async () => {
     .mockResolvedValueOnce({ ok: false, status: 503 })
     .mockResolvedValueOnce({ ok: true, json: async () => null });
   vi.stubGlobal('fetch', fetchMock);
-  render(<Tab1 />);
+  render(<Tab1 />, { wrapper: MemoryRouter });
   expect(await screen.findByRole('alert')).toHaveTextContent('HTTP 503');
   fireEvent.click(screen.getByText('Reintentar'));
   expect(await screen.findByText('Sin mantenimientos por kilometraje.')).toBeInTheDocument();

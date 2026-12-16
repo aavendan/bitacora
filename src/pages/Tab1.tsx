@@ -1,6 +1,8 @@
-import { IonButton, IonContent, IonHeader, IonIcon, IonPage, IonTitle, IonToolbar } from '@ionic/react';
-import { ellipsisVertical } from 'ionicons/icons';
+import { IonButton, IonContent, IonPage } from '@ionic/react';
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+
+import MaintenanceHeader from '../components/MaintenanceHeader';
 
 import { fetchMaintenanceDashboard, formatDate, type MaintenanceDashboard } from './maintenanceData';
 import './Tab1.css';
@@ -9,18 +11,25 @@ const Tab1: React.FC = () => {
   const [dashboard, setDashboard] = useState<MaintenanceDashboard | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const location = useLocation();
 
   useEffect(() => {
+    if (location.pathname !== '/tab1' && location.pathname !== '/') return;
     const controller = new AbortController();
     fetchMaintenanceDashboard(controller.signal)
-      .then(setDashboard)
+      .then((result) => {
+        if (!controller.signal.aborted) {
+          setDashboard(result);
+          setError(null);
+        }
+      })
       .catch((reason: unknown) => {
         if (!controller.signal.aborted) {
           setError(reason instanceof Error ? reason.message : 'No se pudo cargar la bitácora.');
         }
       });
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, location.key, location.pathname]);
 
   const retry = () => {
     setError(null);
@@ -29,25 +38,7 @@ const Tab1: React.FC = () => {
 
   return (
     <IonPage className="maintenance-page">
-      <IonHeader className="maintenance-header">
-        <IonToolbar>
-          <IonButton aria-label="Más opciones" className="maintenance-menu" fill="clear" slot="start">
-            <IonIcon aria-hidden="true" icon={ellipsisVertical} />
-          </IonButton>
-          <IonTitle>Mantenimiento</IonTitle>
-        </IonToolbar>
-        <nav aria-label="Secciones de mantenimiento" className="maintenance-tabs">
-          <button aria-current="page" className="maintenance-tab is-active" type="button">
-            Próximo
-          </button>
-          <button className="maintenance-tab" type="button">
-            Nuevo
-          </button>
-          <button className="maintenance-tab" type="button">
-            Tipo
-          </button>
-        </nav>
-      </IonHeader>
+      <MaintenanceHeader active="proximo" />
 
       <IonContent className="maintenance-content">
         <main className="maintenance-dashboard">

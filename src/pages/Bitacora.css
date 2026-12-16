@@ -1,0 +1,95 @@
+.logbook-content {
+  --background: #fff;
+  --color: #292929;
+}
+
+.logbook {
+  padding: 18px 18px 32px;
+}
+
+.logbook-filter {
+  margin: 0 auto 36px;
+}
+
+.logbook-message {
+  color: #555;
+}
+
+.logbook-message ion-button {
+  --background: #a00e3d;
+}
+
+.logbook-table-card {
+  background: #fff;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 22%);
+}
+
+.logbook-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #292929;
+  font-size: 15px;
+}
+
+.logbook-table th,
+.logbook-table td {
+  height: 48px;
+  padding: 0 12px 0 24px;
+  text-align: left;
+}
+
+.logbook-table th {
+  height: 56px;
+  color: #777;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.logbook-table td {
+  border-top: 1px solid #dedede;
+}
+
+.logbook-table tfoot td {
+  font-weight: 700;
+}
+
+.logbook-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  color: #777;
+  font-size: 13px;
+}
+
+.logbook-pagination span {
+  margin-right: auto;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.logbook-pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 21px;
+}
+
+.logbook-pagination button:disabled {
+  color: #bdbdbd;
+}
+
+.logbook-page-size {
+  margin: 10px 0 0;
+  color: #777;
+  font-size: 13px;
+  text-align: right;
+}
