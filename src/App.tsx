@@ -12,6 +12,8 @@ import { IonReactRouter } from '@ionic/react-router';
 import { ellipse, square, triangle } from 'ionicons/icons';
 import { Navigate, Route } from 'react-router-dom';
 
+import Bitacora from './pages/Bitacora';
+import Recorrido from './pages/Recorrido';
 import Tab1 from './pages/Tab1';
 import Tab2 from './pages/Tab2';
 import Tab3 from './pages/Tab3';
@@ -56,6 +58,8 @@ const App: React.FC = () => (
           <Route path="/tab1" element={<Tab1 />} />
           <Route path="/tab2" element={<Tab2 />} />
           <Route path="/tab3" element={<Tab3 />} />
+          <Route path="/bitacora" element={<Bitacora />} />
+          <Route path="/recorrido" element={<Recorrido />} />
           <Route path="/" element={<Navigate to="/tab1" replace />} />
         </IonRouterOutlet>
         <IonTabBar slot="bottom">

@@ -1,0 +1,95 @@
+ion-tabs:has(.maintenance-page:not(.ion-page-hidden)) > ion-tab-bar {
+  display: none;
+}
+
+.maintenance-page {
+  color-scheme: light;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.maintenance-header ion-toolbar {
+  --background: #a00e3d;
+  --color: #fff;
+  --min-height: 56px;
+  box-shadow: 0 3px 7px rgb(0 0 0 / 25%);
+}
+
+.maintenance-header ion-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.maintenance-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 40px;
+  margin-inline: 8px 12px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 22px;
+}
+
+.main-menu {
+  position: absolute;
+  z-index: 20;
+  top: 4px;
+  left: 8px;
+  min-width: 190px;
+  padding: 8px 0;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 5px 16px rgb(0 0 0 / 28%);
+}
+
+.main-menu a {
+  display: block;
+  padding: 12px 16px;
+  color: #292929;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.main-menu a:focus-visible,
+.main-menu a:hover {
+  background: #f2f2f2;
+}
+
+.maintenance-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 54px;
+  background: #fff;
+  border-bottom: 1px solid #dedede;
+}
+
+.maintenance-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.maintenance-tab[aria-current='page']::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #4856b1;
+  content: '';
+}
+
+.maintenance-tab[aria-current='page'] {
+  color: #242424;
+}
